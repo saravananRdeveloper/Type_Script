@@ -1,0 +1,176 @@
+JavaScript is a runtime program ,dynamically type
+TypeScript is a compile time program , Static type
+
+Key data types summary table:
+
+Data Type(15)
+number  
+string	
+boolean	
+null	
+undefined   
+symbol	=> symbol	=> Unique, immutable identifier
+bigint
+object	
+array	
+tuple	=> [type,…]	Fixed length, mixed-type arrays
+enum	=>	Set of named constants
+any	
+unknown	=>	Any value, but safer than any
+void	=>	Absence of return value for a function
+never	=>	Values that never occur
+
+Arrays:
+let firstname :(string | boolean) []=["Ram","sita","124",true];
+console.log(firstname[0]);
+
+let numbers : number[]=[1,2,3,4,5];
+console.log(numbers[2]);
+let EmpDetails : any[]=["Ram",1,"sita",true];
+console.log(EmpDetails[3]);
+let Lastname : Array<any>=[9,6585,true,"sita"];
+console.log(Lastname[3]);
+
+//iteration over an array
+let fruits : string[]=["apple","banana","orange"];
+for(let i=0;i<fruits.length;i++){
+    console.log(fruits[i]);
+}
+console.log("------------------");
+//in Loop
+for(let e in fruits){
+    console.log(fruits[e]) 
+} 
+In Array runtime more values can be Added
+let firstname :(string | boolean) []=["Ram","sita","124",true];
+console.log(firstname[0]);
+firstname.push("testing");
+
+console.log("------------------");
+for(let e in firstname){
+    console.log(firstname[e]);
+}
+
+Tuple:
+Fixed Size , order matters
+let person :[string,number]=["Ram",25];
+
+let user:[string,boolean,number]=["saravanan",false,22];
+
+let data :[string,number,boolean] []=[["John",30,true],["leo",33,false]];
+console.log(data[0]);
+console.log(data[1][0]);
+console.log(data[0][2]);
+
+let person :[string,number]=["Ram",25];
+person.push("Engineer",33);
+console.log(person);
+
+Enum: Enumuration:DataType :hold the set of constants
+three type
+1-numeric 
+2-string
+3-hetrogenius
+//numeric Enum
+enum browser {
+    brave,
+    firefox,
+    edge,
+    chrome =getVersion('chrome')//default value 0
+    
+}
+console.log(browser.chrome); // 0
+console.log(browser); // 1
+console.log("------------------------");
+function getVersion(browserName: string) :number{
+    if (browserName === "chrome") {
+        return 115;
+    }
+    return 0;
+
+}
+console.log(browser.chrome); // 115
+
+
+console.log("------------------------");
+
+//string enum
+enum environment {
+    dev = "devpelopment",
+    qa = "qualityassurance",
+    prod = "production"
+}
+console.log(environment); 
+console.log(environment.dev); // devpelopment
+
+// Heterogeneous enum
+enum Status{
+    Active = "active",
+    Inactive = 0,
+    pending
+}
+console.log(Status.Active); // { '0': 'Inactive', Active: 'active', pending:
+console.log(Status.Inactive); // 0
+console.log(Status.pending); // 1
+
+Union:
+In TypeScript, a union type means a value can be one of several types.
+
+You create it by using the | (pipe) symbol between the types.
+
+Example:
+let value: string | number;
+
+value = "Hello"; // ✅ OK, string
+value = 42;      // ✅ OK, number
+value = true;    // ❌ Error, not string or number
+
+function getUserInfomation(customerId: (string | number)) {
+    if (typeof customerId === "number") {
+        return customerId + "_saravanan";
+    }else
+    if (typeof customerId === "string") {
+        return "saravanan";
+    }
+}
+console.log(getUserInfomation(123)); // 123_saravanan
+console.log(getUserInfomation("123")); // saravanan
+
+let userId: string | number;
+userId = 123; // Error: Type 'boolean' is not assignable to type 'string | number'.
+userId = "SaravananTester";
+console.log(userId); // SaravananTester
+
+TypeAssertion
+=> Type Assertion in TypeScript means you tell the compiler:
+=> “I know the type of this value better than you do — treat it as this type.”
+=> way to tell the typescript compiler that you know more about the type of a value than it does.
+two ways=>1.using <>
+          2.using as keyword
+
+There are two commonly used syntaxes:
+
+"as" syntax (recommended for readability and JSX compatibility):
+
+const value: any = "TypeScript";
+const length: number = (value as string).length;
+
+<>Angle bracket syntax:
+
+const value: any = "TypeScript";
+const length: number = (<string>value).length;
+
+Loop=>for
+    =>for...of Loop(print Element)
+    let arr = [10, 20, 30, 40];
+
+for (var val of arr) {
+  console.log(val); // prints values: 10, 20, 30, 40
+}
+    =>for...in Loop(print index)
+    let arr = [10, 20, 30, 40];
+
+for (var index in arr) {
+  console.log(index); // prints indexes: 0, 1, 2, 3
+  console.log(arr[index]); // prints elements: 10, 20, 30, 40
+}
